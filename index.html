@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBA Web Studio — High-Speed, High-Converting Web Design & Development</title>
+  <meta name="description" content="OBA Web Studio is a full-service web design and development agency founded by Owais, Bilal, and Arif. We build fast, conversion-focused websites and e-commerce stores." />
+  <link rel="icon" type="image/png" href="assets/oba-mark.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0A0F',
+            surface: '#111119',
+            indigoAccent: '#6366F1',
+            cyanAccent: '#06B6D4',
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.8' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0A0A0F;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dot/grid background texture */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Glassmorphism surfaces */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #C7D2FE 45%, #22D3EE 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .accent-gradient {
+      background: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+    }
+
+    /* Primary Glowing Button */
+    .btn-glow {
+      background: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.35), 0 0 12px rgba(6, 182, 212, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.5), 0 0 20px rgba(6, 182, 212, 0.35);
+      filter: brightness(1.06);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232334;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366F1;
+    }
+
+    /* Highlight ring animation for package selection */
+    @keyframes selectFlash {
+      0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6); border-color: #06B6D4; }
+      70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); border-color: #6366F1; }
+      100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+    }
+    .flash-highlight {
+      animation: selectFlash 1.2s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-indigo-600/15 blur-[140px] animate-pulse-glow"></div>
+    <div class="absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-cyan-500/10 blur-[140px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 left-0 w-[420px] h-[420px] rounded-full bg-indigo-500/10 blur-[130px]"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-70"></div>
+  </div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/[0.06] bg-[#0A0A0F]/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-cyan-400/50 transition-colors overflow-hidden">
+            <img src="assets/oba-mark.png" alt="OBA Web Studio logo" class="w-9 h-9 object-contain" />
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-lg tracking-tight text-white">OBA <span class="text-cyan-400">Web Studio</span></span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-0.5">Design · Code · Growth</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#work" class="hover:text-white transition-colors">Work</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#process" class="hover:text-white transition-colors">Process</a>
+        </nav>
+
+        <!-- Right CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white btn-glow">
+            <span>Start a Project</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08] transition">
+            <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0D0D14]/95 backdrop-blur-2xl">
+      <div class="px-4 py-5 space-y-2">
+        <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/[0.06]">Services</a>
+        <a href="#work" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/[0.06]">Work</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/[0.06]">About</a>
+        <a href="#pricing" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/[0.06]">Pricing</a>
+        <a href="#process" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/[0.06]">Process</a>
+        <div class="pt-2">
+          <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white btn-glow">
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-cyan-300 mb-6 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+              </span>
+              <span>Three Founders. One Vision. Zero Bloat.</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-white mb-6">
+              We Build <span class="text-gradient">High-Speed, High-Converting</span> Websites That Grow Your Business.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              OBA Web Studio blends clean code, modern UI/UX, and conversion strategy to turn visitors into paying customers.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+              <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white btn-glow">
+                <span>Get a Free Quote</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-slate-200 border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/25 transition-all">
+                <span>View Our Work</span>
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Key Trust Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-white/10">
+              <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-slate-300">
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>100% Custom Responsive Design</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-slate-300">
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </span>
+                <span>Fast Turnaround</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-slate-300">
+                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </span>
+                <span>SEO &amp; Speed Optimized</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Browser / Dashboard Mockup -->
+          <div class="lg:col-span-6 relative">
+            <!-- Decorative glow behind browser -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-indigo-600/25 via-cyan-500/15 to-transparent rounded-3xl blur-2xl pointer-events-none"></div>
+
+            <div class="relative animate-float-slow rounded-2xl glass-card shadow-2xl overflow-hidden border border-white/15">
+              <!-- Browser Top Chrome -->
+              <div class="flex items-center justify-between px-4 py-3 bg-[#13131D]/90 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[11px] text-slate-400 font-mono">
+                  <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <span>obawebstudio.com/live-demo</span>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-semibold">LIVE UI</span>
+              </div>
+
+              <!-- Interactive Tab Switcher inside Mockup -->
+              <div class="px-5 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] bg-[#0D0D15]/70">
+                <div class="flex items-center gap-1.5" role="tablist" aria-label="Preview modes">
+                  <button type="button" data-hero-tab="conversion" class="hero-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 transition">
+                    Conversion Hub
+                  </button>
+                  <button type="button" data-hero-tab="speed" class="hero-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+                    Speed Audit
+                  </button>
+                  <button type="button" data-hero-tab="store" class="hero-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+                    Storefront Cart
+                  </button>
+                </div>
+                <span class="text-[11px] text-slate-400">Interactive Preview</span>
+              </div>
+
+              <!-- Mockup Body Content -->
+              <div id="heroMockupBody" class="p-5 sm:p-6 bg-[#0B0B12]/90 min-h-[320px] flex flex-col justify-between">
+                <!-- Panel 1: Conversion Hub (Default) -->
+                <div data-hero-panel="conversion" class="space-y-5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs text-cyan-400 font-medium uppercase tracking-wider">Client Revenue Impact</p>
+                      <h3 class="text-lg font-display font-bold text-white mt-0.5">Launch Performance Overview</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                      +148% Leads
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                      <p class="text-[11px] text-slate-400">Conv. Rate</p>
+                      <p class="text-xl font-display font-bold text-white mt-1">4.8%</p>
+                      <span class="text-[10px] text-emerald-400">▲ 2.1x avg</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                      <p class="text-[11px] text-slate-400">Load Time</p>
+                      <p class="text-xl font-display font-bold text-cyan-300 mt-1">0.7s</p>
+                      <span class="text-[10px] text-cyan-400">Edge Cached</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                      <p class="text-[11px] text-slate-400">Mobile UX</p>
+                      <p class="text-xl font-display font-bold text-indigo-300 mt-1">100%</p>
+                      <span class="text-[10px] text-indigo-300">Fluid Grid</span>
+                    </div>
+                  </div>
+
+                  <!-- Stylized Chart Bars -->
+                  <div class="p-4 rounded-xl bg-white/[0.025] border border-white/[0.07]">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                      <span>Monthly Qualified Inquiries</span>
+                      <span class="text-white font-medium">Post-Redesign Growth</span>
+                    </div>
+                    <div class="flex items-end gap-2.5 h-24">
+                      <div class="flex-1 bg-white/10 rounded-t-md h-[30%] transition-all hover:bg-indigo-500/50"></div>
+                      <div class="flex-1 bg-white/10 rounded-t-md h-[42%] transition-all hover:bg-indigo-500/50"></div>
+                      <div class="flex-1 bg-indigo-500/40 rounded-t-md h-[56%] transition-all hover:bg-indigo-500/70"></div>
+                      <div class="flex-1 bg-indigo-500/65 rounded-t-md h-[74%] transition-all hover:bg-indigo-500"></div>
+                      <div class="flex-1 bg-gradient-to-t from-indigo-500 to-cyan-400 rounded-t-md h-[88%]"></div>
+                      <div class="flex-1 bg-gradient-to-t from-indigo-500 to-cyan-300 rounded-t-md h-[100%] shadow-[0_0_16px_rgba(6,182,212,0.4)]"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Speed Audit -->
+                <div data-hero-panel="speed" class="hidden space-y-5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs text-emerald-400 font-medium uppercase tracking-wider">Core Web Vitals</p>
+                      <h3 class="text-lg font-display font-bold text-white mt-0.5">Lighthouse Engineering Score</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Zero Bloat</span>
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-emerald-500/25">
+                      <div class="w-11 h-11 mx-auto rounded-full border-2 border-emerald-400 flex items-center justify-center text-sm font-bold text-emerald-300">99</div>
+                      <p class="text-[11px] text-slate-300 mt-2">Performance</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-emerald-500/25">
+                      <div class="w-11 h-11 mx-auto rounded-full border-2 border-emerald-400 flex items-center justify-center text-sm font-bold text-emerald-300">100</div>
+                      <p class="text-[11px] text-slate-300 mt-2">Accessibility</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-emerald-500/25">
+                      <div class="w-11 h-11 mx-auto rounded-full border-2 border-emerald-400 flex items-center justify-center text-sm font-bold text-emerald-300">100</div>
+                      <p class="text-[11px] text-slate-300 mt-2">Best Practices</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-emerald-500/25">
+                      <div class="w-11 h-11 mx-auto rounded-full border-2 border-emerald-400 flex items-center justify-center text-sm font-bold text-emerald-300">100</div>
+                      <p class="text-[11px] text-slate-300 mt-2">SEO</p>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2.5 p-4 rounded-xl bg-white/[0.025] border border-white/[0.07] text-xs">
+                    <div class="flex justify-between"><span class="text-slate-400">First Contentful Paint (FCP)</span><span class="text-emerald-300 font-mono">0.4s</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Largest Contentful Paint (LCP)</span><span class="text-emerald-300 font-mono">0.7s</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Cumulative Layout Shift (CLS)</span><span class="text-emerald-300 font-mono">0.00</span></div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Storefront Cart -->
+                <div data-hero-panel="store" class="hidden space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs text-indigo-300 font-medium uppercase tracking-wider">E-Commerce Flow</p>
+                      <h3 class="text-lg font-display font-bold text-white mt-0.5">Instant Slide-Out Cart UX</h3>
+                    </div>
+                    <span id="mockCartCount" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">2 Items</span>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400/30 to-orange-500/30 border border-amber-400/30 flex items-center justify-center text-amber-200 text-xs font-bold">01</div>
+                        <div>
+                          <p class="text-xs font-semibold text-white">Signature Artisan Box</p>
+                          <p class="text-[11px] text-slate-400">In Stock · Express Delivery</p>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold text-cyan-300">$48.00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500/30 to-cyan-500/30 border border-cyan-400/30 flex items-center justify-center text-cyan-200 text-xs font-bold">02</div>
+                        <div>
+                          <p class="text-xs font-semibold text-white">Reserve Roastery Blend</p>
+                          <p class="text-[11px] text-slate-400">Whole Bean · 500g</p>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold text-cyan-300">$26.00</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                    <div>
+                      <p class="text-[11px] text-slate-400">Estimated Checkout</p>
+                      <p class="text-base font-display font-bold text-white">$74.00</p>
+                    </div>
+                    <a href="#work" class="px-4 py-2 rounded-lg text-xs font-semibold text-white accent-gradient hover:opacity-90 transition">
+                      Explore E-Commerce Work →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating micro badge -->
+            <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -left-4 px-4 py-2.5 rounded-xl bg-[#12121B]/95 border border-white/15 shadow-xl backdrop-blur-md">
+              <div class="flex -space-x-2">
+                <span class="w-7 h-7 rounded-full bg-indigo-600 border-2 border-[#12121B] flex items-center justify-center text-[11px] font-bold text-white">O</span>
+                <span class="w-7 h-7 rounded-full bg-cyan-600 border-2 border-[#12121B] flex items-center justify-center text-[11px] font-bold text-white">B</span>
+                <span class="w-7 h-7 rounded-full bg-violet-600 border-2 border-[#12121B] flex items-center justify-center text-[11px] font-bold text-white">A</span>
+              </div>
+              <div class="text-xs">
+                <p class="font-semibold text-white">Direct Founder Team</p>
+                <p class="text-[11px] text-slate-400">Owais · Bilal · Arif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section id="services" class="py-20 md:py-28 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">What We Do</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+            Focused Services Engineered for Measurable Growth
+          </h2>
+          <p class="text-slate-400 mt-4 leading-relaxed">
+            No bloated templates or cookie-cutter retainers. Every pixel and line of code is crafted to load fast, build trust, and convert visitors.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Service 1 -->
+          <article class="reveal glass-card rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 group">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Custom Business Websites</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Fast, mobile-first showcase websites tailored for brands, startups, and local businesses that want to stand out and capture leads effortlessly.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-400 border-t border-white/[0.07] pt-5">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Bespoke UI/UX tailored to your brand</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Conversion-focused inquiry &amp; WhatsApp flows</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Clean semantic HTML &amp; on-page SEO</li>
+            </ul>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="reveal glass-card rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 group" style="transition-delay: 80ms;">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">E-Commerce Storefronts</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Complete online stores with smooth product filtering, slide-out carts, and seamless checkout flows built to maximize average order value.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-400 border-t border-white/[0.07] pt-5">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Instant category filtering &amp; quick view</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Slide-out cart &amp; WhatsApp / payment checkout</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Easy product management &amp; admin handover</li>
+            </ul>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="reveal glass-card rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 group" style="transition-delay: 160ms;">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300 mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Website Redesign &amp; Speed Optimization</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Transforming outdated, slow websites into modern, high-performing digital experiences that rank higher and keep mobile users engaged.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-400 border-t border-white/[0.07] pt-5">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>95+ Core Web Vitals performance tuning</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Modern dark/light responsive UI overhaul</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Zero-downtime migration &amp; SEO preservation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED PORTFOLIO / WORK SECTION ================= -->
+    <section id="work" class="py-20 md:py-28 border-t border-white/[0.06] bg-white/[0.01]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Selected Work</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+              Recent Launches &amp; Case Studies
+            </h2>
+            <p class="text-slate-400 mt-3 max-w-xl">
+              Explore real-world storefronts, B2B catalogs, and modern business platforms engineered for speed and conversion.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-white/[0.03] border border-white/10 self-start md:self-auto" role="tablist" aria-label="Portfolio Categories">
+            <button type="button" data-filter="all" class="portfolio-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white accent-gradient shadow-sm transition">
+              All
+            </button>
+            <button type="button" data-filter="Business" class="portfolio-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+              Business
+            </button>
+            <button type="button" data-filter="E-Commerce" class="portfolio-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+              E-Commerce
+            </button>
+            <button type="button" data-filter="Web Apps" class="portfolio-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition">
+              Web Apps
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="portfolioGrid" class="grid md:grid-cols-2 gap-7">
+          <!-- Card 1: Artisan Bakery & Café Storefront -->
+          <article data-category="E-Commerce" class="project-card reveal glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <!-- Custom Realistic Preview Thumbnail -->
+              <div class="relative h-56 sm:h-60 p-5 bg-gradient-to-br from-[#1C1412] via-[#17121A] to-[#0E0E16] border-b border-white/10 overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-amber-500/15 blur-2xl"></div>
+                <div class="relative h-full rounded-xl bg-[#120F12]/90 border border-amber-400/20 p-4 flex flex-col justify-between shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-display font-bold text-amber-200 tracking-wide">LEVAIN &amp; CO. BAKERY</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Cart (3)</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5 my-2">
+                    <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                      <div class="h-10 rounded bg-gradient-to-br from-amber-400/35 to-orange-500/20 mb-2"></div>
+                      <p class="text-[10px] font-semibold text-white truncate">Sourdough Loaf</p>
+                      <p class="text-[10px] text-amber-300">$9.50</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                      <div class="h-10 rounded bg-gradient-to-br from-rose-400/30 to-amber-500/20 mb-2"></div>
+                      <p class="text-[10px] font-semibold text-white truncate">Almond Croissant</p>
+                      <p class="text-[10px] text-amber-300">$5.25</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                      <div class="h-10 rounded bg-gradient-to-br from-yellow-400/30 to-amber-600/20 mb-2"></div>
+                      <p class="text-[10px] font-semibold text-white truncate">Espresso Box</p>
+                      <p class="text-[10px] text-amber-300">$24.00</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>Same-Day Local Delivery</span>
+                    <span class="text-emerald-400 font-semibold">+64% Online Orders</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25">E-Commerce</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">React</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">Tailwind</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">HTML/CSS/JS</span>
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Artisan Bakery &amp; Café Storefront</h3>
+                <p class="text-sm text-slate-300/90 leading-relaxed">
+                  Built a mouth-watering mobile-first storefront with live daily batch filtering, slide-out pastry cart, and instant WhatsApp pickup scheduling—driving a 64% lift in online pre-orders.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/[0.06] mt-2">
+              <span class="text-xs text-slate-400">Result: <strong class="text-cyan-300">0.6s Load · +64% Orders</strong></span>
+              <button type="button" data-project-id="bakery" class="open-case-study inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.06] hover:bg-indigo-500/30 border border-white/10 hover:border-indigo-400/40 transition">
+                <span>Live Preview</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Precision Surgical & Medical Supplies -->
+          <article data-category="E-Commerce Business" class="project-card reveal glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 sm:h-60 p-5 bg-gradient-to-br from-[#0D1A26] via-[#0F172A] to-[#0B0F19] border-b border-white/10 overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-500/15 blur-2xl"></div>
+                <div class="relative h-full rounded-xl bg-[#0D1420]/95 border border-cyan-400/20 p-4 flex flex-col justify-between shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-display font-bold text-cyan-200 tracking-wide">MEDCORE SURGICAL B2B</span>
+                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">ISO Certified</span>
+                  </div>
+                  <div class="space-y-2 my-1">
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.04] border border-white/10 text-[11px]">
+                      <span class="text-white font-medium">Titanium Micro Forceps (SKU-402)</span>
+                      <span class="px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200">Request Quote</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-white/[0.04] border border-white/10 text-[11px]">
+                      <span class="text-white font-medium">Sterile Laparoscopic Kit (SKU-819)</span>
+                      <span class="px-2 py-0.5 rounded bg-indigo-500/25 text-indigo-200">In Bulk Cart</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>420+ Filtered Instruments</span>
+                    <span class="text-emerald-400 font-semibold">3.1x B2B RFQs</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">B2B Catalog &amp; Inquiry Store</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">HTML/CSS/JS</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">Tailwind</span>
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Precision Surgical &amp; Medical Supplies</h3>
+                <p class="text-sm text-slate-300/90 leading-relaxed">
+                  Engineered a high-trust B2B product catalog with instant SKU search, multi-item inquiry basket, and downloadable spec sheets—tripling qualified hospital &amp; distributor RFQs.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/[0.06] mt-2">
+              <span class="text-xs text-slate-400">Result: <strong class="text-cyan-300">3.1x B2B Inquiries</strong></span>
+              <button type="button" data-project-id="surgical" class="open-case-study inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.06] hover:bg-indigo-500/30 border border-white/10 hover:border-indigo-400/40 transition">
+                <span>Live Preview</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Luxury Fashion & Lifestyle Boutique -->
+          <article data-category="E-Commerce" class="project-card reveal glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 sm:h-60 p-5 bg-gradient-to-br from-[#1C1427] via-[#13111C] to-[#0A0A0F] border-b border-white/10 overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-purple-500/15 blur-2xl"></div>
+                <div class="relative h-full rounded-xl bg-[#12101B]/95 border border-purple-400/20 p-4 flex flex-col justify-between shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-display font-bold text-purple-200 tracking-[0.2em]">VERA ATELIER</span>
+                    <span class="text-slate-400">FW ’26 Collection</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 my-1">
+                    <div class="p-3 rounded-lg bg-gradient-to-br from-purple-500/20 to-indigo-500/10 border border-white/10">
+                      <p class="text-[10px] uppercase tracking-wider text-purple-200">Editorial Lookbook</p>
+                      <p class="text-xs font-bold text-white mt-1">Cashmere Trench</p>
+                      <p class="text-[11px] text-cyan-300 mt-0.5">$340 · Quick Add</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+                      <p class="text-[10px] text-slate-400">Size Selector</p>
+                      <div class="flex gap-1.5 my-1">
+                        <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px]">S</span>
+                        <span class="px-1.5 py-0.5 rounded bg-indigo-500 text-[10px] text-white">M</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px]">L</span>
+                      </div>
+                      <p class="text-[10px] text-emerald-400">Express Checkout Ready</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>98/100 Mobile Speed</span>
+                    <span class="text-emerald-400 font-semibold">+41% Checkout Rate</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-400/25">E-Commerce</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">React</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">Tailwind</span>
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Luxury Fashion &amp; Lifestyle Boutique</h3>
+                <p class="text-sm text-slate-300/90 leading-relaxed">
+                  Designed an editorial-grade boutique storefront featuring instant size swatch previews, smooth micro-interactions, and frictionless checkout—boosting mobile conversion by 41%.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/[0.06] mt-2">
+              <span class="text-xs text-slate-400">Result: <strong class="text-cyan-300">+41% Mobile Checkout</strong></span>
+              <button type="button" data-project-id="fashion" class="open-case-study inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.06] hover:bg-indigo-500/30 border border-white/10 hover:border-indigo-400/40 transition">
+                <span>Live Preview</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Modern Corporate & Real Estate Hub -->
+          <article data-category="Business" class="project-card reveal glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <div class="relative h-56 sm:h-60 p-5 bg-gradient-to-br from-[#101829] via-[#111322] to-[#0A0A0F] border-b border-white/10 overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-indigo-500/15 blur-2xl"></div>
+                <div class="relative h-full rounded-xl bg-[#0E121E]/95 border border-indigo-400/20 p-4 flex flex-col justify-between shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-display font-bold text-indigo-200 tracking-wide">SKYLINE PROPERTIES HUB</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Verified Listings</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 my-1">
+                    <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10">
+                      <span class="text-[10px] text-cyan-300 font-semibold">Commercial Tower</span>
+                      <p class="text-xs font-bold text-white mt-0.5">Apex District Plaza</p>
+                      <p class="text-[10px] text-slate-400 mt-1">From $1.2M · Book Tour</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white/[0.04] border border-white/10">
+                      <span class="text-[10px] text-indigo-300 font-semibold">ROI Calculator</span>
+                      <p class="text-xs font-bold text-white mt-0.5">8.4% Est. Yield</p>
+                      <p class="text-[10px] text-slate-400 mt-1">Interactive Lead Capture</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>Map &amp; Neighborhood Insights</span>
+                    <span class="text-emerald-400 font-semibold">2.4x Viewing Requests</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">Business Showcase</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">HTML/CSS/JS</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">React</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">Tailwind</span>
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Modern Corporate &amp; Real Estate Hub</h3>
+                <p class="text-sm text-slate-300/90 leading-relaxed">
+                  Replaced an outdated corporate brochure site with an interactive property showcase, yield estimator, and instant agent booking flow—more than doubling private viewing requests.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/[0.06] mt-2">
+              <span class="text-xs text-slate-400">Result: <strong class="text-cyan-300">2.4x Viewing Leads</strong></span>
+              <button type="button" data-project-id="realestate" class="open-case-study inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.06] hover:bg-indigo-500/30 border border-white/10 hover:border-indigo-400/40 transition">
+                <span>Live Preview</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Web App Showcase (ensures Web Apps filter tab has a dedicated project) -->
+          <article data-category="Web Apps" class="project-card reveal glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5 md:col-span-2">
+            <div class="grid md:grid-cols-12 items-stretch">
+              <div class="md:col-span-5 relative p-5 bg-gradient-to-br from-[#0F1B29] via-[#121223] to-[#0A0A0F] border-b md:border-b-0 md:border-r border-white/10 overflow-hidden flex items-center">
+                <div class="w-full rounded-xl bg-[#0D101B]/95 border border-cyan-400/20 p-4 space-y-3 shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-display font-bold text-cyan-300">PULSEFLOW CLIENT PORTAL</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Live Sync</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-[11px]">
+                    <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                      <p class="text-slate-400">Active Orders</p>
+                      <p class="text-base font-bold text-white">128</p>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                      <p class="text-slate-400">Avg Dispatch</p>
+                      <p class="text-base font-bold text-cyan-300">1.4 hrs</p>
+                    </div>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full w-4/5 accent-gradient rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">Web Apps</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">React</span>
+                      <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">Tailwind</span>
+                      <span class="px-2 py-0.5 rounded bg-white/[0.05] text-[11px] text-slate-300 border border-white/10">HTML/CSS/JS</span>
+                    </div>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">PulseFlow Operations &amp; Booking Web App</h3>
+                  <p class="text-sm text-slate-300/90 leading-relaxed">
+                    A sleek client booking and order-tracking web application built for a growing service business—eliminating manual spreadsheet tracking and cutting customer support calls by 52%.
+                  </p>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Result: <strong class="text-cyan-300">-52% Support Tickets</strong></span>
+                  <button type="button" data-project-id="pulseflow" class="open-case-study inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-white/[0.06] hover:bg-indigo-500/30 border border-white/10 hover:border-indigo-400/40 transition">
+                    <span>Live Preview</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE US / PROCESS SECTION ================= -->
+    <section id="process" class="py-20 md:py-28 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Our Process</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+            From Idea to Live Launch in 4 Clear Steps
+          </h2>
+          <p class="text-slate-400 mt-4">
+            Transparent milestones, rapid iteration, and direct communication with the engineers &amp; designers building your site.
+          </p>
+        </div>
+
+        <div class="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Connecting line on desktop -->
+          <div class="hidden lg:block absolute top-11 left-[10%] right-[10%] h-px bg-gradient-to-r from-indigo-500/40 via-cyan-400/50 to-indigo-500/40 pointer-events-none"></div>
+
+          <!-- Step 01 -->
+          <div class="reveal glass-card rounded-2xl p-6 relative">
+            <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center font-display font-extrabold text-sm text-white shadow-lg mb-5 relative z-10">
+              01
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Discovery &amp; Strategy</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed">
+              Understanding your business goals, audience, and competitors to map out a conversion-first site structure.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal glass-card rounded-2xl p-6 relative" style="transition-delay: 80ms;">
+            <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center font-display font-extrabold text-sm text-white shadow-lg mb-5 relative z-10">
+              02
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">UI/UX Design</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed">
+              Crafting clean, mobile-responsive layouts tailored to your brand identity with clear visual hierarchy.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal glass-card rounded-2xl p-6 relative" style="transition-delay: 160ms;">
+            <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center font-display font-extrabold text-sm text-white shadow-lg mb-5 relative z-10">
+              03
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Development &amp; Testing</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed">
+              Writing fast, clean, SEO-ready code tested rigorously across desktop, tablet, and mobile browsers.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="reveal glass-card rounded-2xl p-6 relative" style="transition-delay: 240ms;">
+            <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center font-display font-extrabold text-sm text-white shadow-lg mb-5 relative z-10">
+              04
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Launch &amp; Handover</h3>
+            <p class="text-sm text-slate-300/90 leading-relaxed">
+              Deploying your site live with SSL, analytics, full workspace/source handover, and post-launch support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOUNDERS / ABOUT US SECTION ================= -->
+    <section id="about" class="py-20 md:py-28 border-t border-white/[0.06] bg-white/[0.01]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Narrative -->
+          <div class="lg:col-span-5 reveal">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Meet The Founders</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3 leading-tight">
+              Direct Access to the Builders. Zero Agency Middlemen.
+            </h2>
+            <p class="text-slate-300/90 mt-5 leading-relaxed">
+              At <strong class="text-white">OBA Web Studio</strong>, your project is never handed off to junior freelancers or buried behind account managers. You collaborate directly with our three co-founders—<strong class="text-cyan-300">Owais, Bilal, and Arif</strong>.
+            </p>
+            <p class="text-slate-400 mt-4 leading-relaxed text-sm">
+              By uniting front-end engineering, modern UI/UX design, and conversion strategy under one roof, we ship sharper websites faster—with complete accountability from day one to launch.
+            </p>
+
+            <div class="mt-8 grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+              <div>
+                <p class="font-display font-extrabold text-2xl text-white">3</p>
+                <p class="text-xs text-slate-400 mt-0.5">Co-Founders</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl text-cyan-300">100%</p>
+                <p class="text-xs text-slate-400 mt-0.5">In-House Code</p>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-2xl text-indigo-300">5–14d</p>
+                <p class="text-xs text-slate-400 mt-0.5">Launch Speed</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Trio Cards -->
+          <div class="lg:col-span-7 grid sm:grid-cols-3 gap-5 reveal">
+            <!-- Owais -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center font-display font-extrabold text-xl text-white shadow-lg mb-5">
+                  O
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Owais</h3>
+                <p class="text-xs font-semibold text-indigo-300 mt-0.5 mb-3">Co-Founder · Front-End Engineering</p>
+                <p class="text-xs text-slate-300/90 leading-relaxed">
+                  Architects lightning-fast interfaces, responsive grid systems, and SEO-clean code built for peak Core Web Vitals.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center gap-2 text-[11px] text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-indigo-400"></span> React · Tailwind · Performance
+              </div>
+            </div>
+
+            <!-- Bilal -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-display font-extrabold text-xl text-white shadow-lg mb-5">
+                  B
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Bilal</h3>
+                <p class="text-xs font-semibold text-cyan-300 mt-0.5 mb-3">Co-Founder · UI/UX Design</p>
+                <p class="text-xs text-slate-300/90 leading-relaxed">
+                  Crafts visual identity, interactive prototypes, and high-trust product experiences that feel effortless on every screen.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center gap-2 text-[11px] text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Design Systems · UX Flows
+              </div>
+            </div>
+
+            <!-- Arif -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+              <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center font-display font-extrabold text-xl text-white shadow-lg mb-5">
+                  A
+                </div>
+                <h3 class="font-display font-bold text-lg text-white">Arif</h3>
+                <p class="text-xs font-semibold text-violet-300 mt-0.5 mb-3">Co-Founder · Strategy &amp; Conversion</p>
+                <p class="text-xs text-slate-300/90 leading-relaxed">
+                  Aligns messaging, e-commerce funnels, and client communication so every website drives real leads and revenue.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center gap-2 text-[11px] text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-violet-400"></span> CRO · SEO · Client Growth
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING SECTION ================= -->
+    <section id="pricing" class="py-20 md:py-28 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Transparent Pricing</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+            Clear Packages Built Around Your Stage of Growth
+          </h2>
+          <p class="text-slate-400 mt-4">
+            Fixed timelines, clear deliverables, and full ownership upon handover. Select a plan to pre-fill your project inquiry.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7 items-stretch">
+          <!-- Tier 1: Starter Showcase -->
+          <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-xl text-white">Starter Showcase</h3>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/[0.06] text-slate-300">5-Day Delivery</span>
+              </div>
+              <p class="text-sm text-slate-400 mb-6">
+                Ideal for small businesses, startups &amp; personal brands launching fast.
+              </p>
+              <div class="pb-6 mb-6 border-b border-white/10">
+                <span class="font-display font-extrabold text-3xl text-white">$20</span>
+                <span class="text-xs text-slate-400 ml-1">/ one-time project</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Up to 3 custom-designed pages</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>100% mobile &amp; tablet responsive</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Contact form &amp; WhatsApp integration</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Basic on-page SEO &amp; SSL setup</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Fast 5-day turnaround</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Starter Showcase" class="choose-plan-btn w-full py-3 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-cyan-400/50 transition">
+              Choose Plan
+            </button>
+          </div>
+
+          <!-- Tier 2: Growth Business (Highlighted / Most Popular) -->
+          <div class="reveal relative rounded-2xl p-7 flex flex-col justify-between bg-gradient-to-b from-indigo-950/60 via-[#121222] to-[#0D0D17] border-2 border-indigo-500/60 shadow-[0_0_45px_rgba(99,102,241,0.2)]">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span class="px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white accent-gradient shadow-md">
+                Most Popular
+              </span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-4 mt-1">
+                <h3 class="font-display font-bold text-xl text-white">Growth Business</h3>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">7-Day Delivery</span>
+              </div>
+              <p class="text-sm text-slate-300 mb-6">
+                Designed for growing companies focused on brand authority and steady leads.
+              </p>
+              <div class="pb-6 mb-6 border-b border-white/15">
+                <span class="font-display font-extrabold text-3xl text-white">$39</span>
+                <span class="text-xs text-slate-300 ml-1">/ one-time project</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Up to 6 custom-crafted pages</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Custom UI animations &amp; micro-interactions</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Core Web Vitals speed optimization</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Multi-step lead capture &amp; WhatsApp flows</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Priority 7-day delivery &amp; full handover</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Growth Business" class="choose-plan-btn w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white btn-glow">
+              Choose Plan
+            </button>
+          </div>
+
+          <!-- Tier 3: Full E-Commerce Store -->
+          <div class="reveal glass-card rounded-2xl p-7 flex flex-col justify-between" style="transition-delay: 120ms;">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-xl text-white">Full E-Commerce Store</h3>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/[0.06] text-slate-300">10–14 Day Delivery</span>
+              </div>
+              <p class="text-sm text-slate-400 mb-6">
+                End-to-end online retail experience built for smooth browsing and high checkout rates.
+              </p>
+              <div class="pb-6 mb-6 border-b border-white/10">
+                <span class="font-display font-extrabold text-3xl text-white">$60</span>
+                <span class="text-xs text-slate-400 ml-1">/ complete store</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Complete storefront with product catalog</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Category filters &amp; interactive slide-out cart</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Order via WhatsApp or payment gateway</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Admin training &amp; full workspace handover</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>10–14 day dedicated build &amp; QA testing</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Full E-Commerce Store" class="choose-plan-btn w-full py-3 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-cyan-400/50 transition">
+              Choose Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT & PROJECT INQUIRY SECTION ================= -->
+    <section id="contact" class="py-20 md:py-28 border-t border-white/[0.06] bg-white/[0.01]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Direct Contact Info -->
+          <div class="lg:col-span-5 reveal space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Start a Project</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+                Let’s Build Something That Converts.
+              </h2>
+              <p class="text-slate-300/90 mt-4 leading-relaxed">
+                Tell Owais, Bilal &amp; Arif about your business goals. We’ll reply within a few hours with a clear plan, timeline, and custom quote.
+              </p>
+            </div>
+
+            <!-- Direct Channels -->
+            <div class="space-y-3.5">
+              <!-- WhatsApp CTA -->
+              <a href="https://wa.me/923001234567?text=Hi%20OBA%20Web%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 hover:bg-emerald-500/20 transition group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.391 5.063 5.188-1.359c1.469.797 3.125 1.219 4.844 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm">Chat on WhatsApp</p>
+                    <p class="text-xs text-emerald-300/90">Fastest response · Direct with founders</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-emerald-300 group-hover:translate-x-1 transition-transform">Chat Now →</span>
+              </a>
+
+              <!-- Email -->
+              <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Email Us</p>
+                    <a href="mailto:hello@obawebstudio.com" class="text-sm font-semibold text-white hover:text-cyan-300 transition">hello@obawebstudio.com</a>
+                  </div>
+                </div>
+                <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/10 transition">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Instagram & Working Hours -->
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <a href="https://instagram.com/obawebstudio" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center gap-3 hover:border-pink-400/35 transition">
+                  <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-400/25 flex items-center justify-center text-pink-300 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Instagram</p>
+                    <p class="text-sm font-semibold text-white">@obawebstudio</p>
+                  </div>
+                </a>
+
+                <div class="glass-card rounded-2xl p-4 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Working Hours</p>
+                    <p class="text-xs font-semibold text-white">Mon–Sat · 10AM–8PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Project Inquiry Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="inquiryForm" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Name *</label>
+                  <input id="clientName" name="name" type="text" required placeholder="e.g. Hamza Tariq" class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+                </div>
+                <div>
+                  <label for="businessName" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Business Name</label>
+                  <input id="businessName" name="business" type="text" placeholder="e.g. Apex Medical Supplies" class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contactInfo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Email / WhatsApp Number *</label>
+                  <input id="contactInfo" name="contact" type="text" required placeholder="email@company.com or +92 300..." class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+                </div>
+                <div>
+                  <label for="packageSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Selected Package</label>
+                  <select id="packageSelect" name="package" class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400 transition">
+                    <option value="Starter Showcase">Starter Showcase ($20 · 5-day delivery)</option>
+                    <option value="Growth Business" selected>Growth Business ($39 · Most Popular)</option>
+                    <option value="Full E-Commerce Store">Full E-Commerce Store ($60 · 10–14 days)</option>
+                    <option value="Custom Redesign / Web App">Custom Redesign / Speed Optimization</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectDetails" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Project Details *</label>
+                <textarea id="projectDetails" name="details" rows="4" required placeholder="Tell us about your business, pages or products needed, and your target launch timeline..." class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-slate-400">Free consultation &amp; quote · No commitment required.</p>
+                <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm text-white btn-glow">
+                  <span>Send Inquiry</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+
+              <!-- Instant Inline Confirmation State -->
+              <div id="formSuccessBanner" class="hidden rounded-xl p-4 bg-emerald-500/15 border border-emerald-400/30 text-sm text-emerald-200 flex items-start gap-3">
+                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div>
+                  <p class="font-semibold text-white">Inquiry Received! Thank you.</p>
+                  <p id="formSuccessText" class="text-xs text-emerald-200/90 mt-1">Owais, Bilal, or Arif will reach out shortly via your preferred contact method.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/[0.08] bg-[#07070B] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.07]">
+        <div class="md:col-span-5">
+          <a href="#hero" class="inline-flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 overflow-hidden">
+              <img src="assets/oba-mark.png" alt="OBA Web Studio logo" class="w-8 h-8 object-contain" />
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">OBA <span class="text-cyan-400">Web Studio</span></span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+            A full-service web design and development agency building fast, modern, high-converting websites and e-commerce storefronts with zero bloat.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-display font-semibold text-sm text-white mb-4">Quick Links</h4>
+          <ul class="grid grid-cols-2 gap-y-2.5 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-cyan-300 transition">Services</a></li>
+            <li><a href="#work" class="hover:text-cyan-300 transition">Work</a></li>
+            <li><a href="#about" class="hover:text-cyan-300 transition">About Us</a></li>
+            <li><a href="#pricing" class="hover:text-cyan-300 transition">Pricing</a></li>
+            <li><a href="#process" class="hover:text-cyan-300 transition">Process</a></li>
+            <li><a href="#contact" class="hover:text-cyan-300 transition">Start a Project</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-display font-semibold text-sm text-white mb-4">Connect</h4>
+          <div class="flex items-center gap-3">
+            <a href="https://instagram.com/obawebstudio" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-cyan-400/40 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-cyan-400/40 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-cyan-400/40 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 OBA Web Studio. Built by Owais, Bilal &amp; Arif.</p>
+        <p>Engineered for speed, clarity, and conversion.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CASE STUDY / LIVE PREVIEW MODAL ================= -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-3xl rounded-2xl bg-[#101018] border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#141420]">
+        <div>
+          <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Case Study</span>
+          <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl text-white">Project Title</h3>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close Preview" class="w-9 h-9 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Metrics Row -->
+        <div id="modalMetrics" class="grid grid-cols-3 gap-3"></div>
+
+        <!-- Live Interactive UI Snapshot -->
+        <div class="rounded-xl border border-white/10 bg-[#0A0A0F] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono text-slate-400" id="modalDomain">preview.obawebstudio.com</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">Live Architecture Snapshot</span>
+          </div>
+          <div id="modalHighlights" class="space-y-2.5 text-sm text-slate-300"></div>
+        </div>
+
+        <!-- Challenge & Solution -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="p-4 rounded-xl bg-white/[0.025] border border-white/[0.07]">
+            <h4 class="font-display font-bold text-sm text-white mb-2">The Challenge</h4>
+            <p id="modalChallenge" class="text-xs sm:text-sm text-slate-300/90 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/[0.025] border border-white/[0.07]">
+            <h4 class="font-display font-bold text-sm text-white mb-2">Our Solution</h4>
+            <p id="modalSolution" class="text-xs sm:text-sm text-slate-300/90 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+          <button type="button" id="modalQuoteBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white btn-glow">
+            Build Something Like This →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-[#13131E] border border-cyan-400/40 shadow-2xl text-sm text-white">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT INTERACTIVITY ================= -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeIcon = document.getElementById('closeIcon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (forceClose || isOpen) {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          hamburgerIcon.classList.add('hidden');
+          closeIcon.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+      // 2. Interactive Hero Mockup Tabs
+      const heroTabBtns = document.querySelectorAll('.hero-tab-btn');
+      const heroPanels = document.querySelectorAll('[data-hero-panel]');
+
+      heroTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.heroTab;
+          heroTabBtns.forEach(b => {
+            b.classList.remove('bg-indigo-500/20', 'text-indigo-200', 'border', 'border-indigo-400/30', 'font-semibold');
+            b.classList.add('text-slate-400', 'font-medium');
+          });
+          btn.classList.add('bg-indigo-500/20', 'text-indigo-200', 'border', 'border-indigo-400/30', 'font-semibold');
+          btn.classList.remove('text-slate-400', 'font-medium');
+
+          heroPanels.forEach(panel => {
+            if (panel.dataset.heroPanel === target) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Portfolio Category Filter Tabs
+      const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          filterBtns.forEach(b => {
+            b.classList.remove('accent-gradient', 'text-white', 'font-semibold', 'shadow-sm');
+            b.classList.add('text-slate-300', 'font-medium');
+          });
+          btn.classList.add('accent-gradient', 'text-white', 'font-semibold', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'font-medium');
+
+          projectCards.forEach(card => {
+            const categories = (card.dataset.category || '').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Case Study / Live Preview Modal Data & Controls
+      const caseStudies = {
+        bakery: {
+          title: 'Artisan Bakery & Café Storefront',
+          category: 'E-Commerce · Food & Hospitality',
+          domain: 'levainbakery.obawebstudio.com',
+          metrics: [
+            { label: 'Online Pre-Orders', value: '+64%' },
+            { label: 'Mobile Load Time', value: '0.6s' },
+            { label: 'Lighthouse Score', value: '99/100' }
+          ],
+          highlights: [
+            '• Real-time daily bake menu filtering (Pastries, Sourdough, Coffee Boxes)',
+            '• Slide-out cart drawer with one-tap pickup time & WhatsApp order confirmation',
+            '• Mobile-thumb-friendly product cards engineered for quick morning commutes'
+          ],
+          challenge: 'The bakery relied solely on Instagram DMs to take custom cake and morning box orders, leading to missed messages and slow manual confirmations.',
+          solution: 'We designed an appetizing dark/warm editorial storefront with instant category filters and a streamlined slide-out cart that sends structured orders straight to their counter.',
+          stack: ['React', 'Tailwind CSS', 'HTML/CSS/JS', 'WhatsApp Order Flow'],
+          recommendedPlan: 'Full E-Commerce Store'
+        },
+        surgical: {
+          title: 'Precision Surgical & Medical Supplies',
+          category: 'B2B Catalog & Inquiry Store · Healthcare',
+          domain: 'medcoresurgical.obawebstudio.com',
+          metrics: [
+            { label: 'Qualified RFQs', value: '3.1x' },
+            { label: 'Catalog SKUs', value: '420+' },
+            { label: 'Search Speed', value: '<40ms' }
+          ],
+          highlights: [
+            '• Instant SKU, alloy grade, and surgical specialty filtering across 420+ tools',
+            '• Multi-item "Quote Basket" allowing hospitals to submit bulk RFQs in seconds',
+            '• ISO certification trust badges & downloadable PDF spec sheets per instrument'
+          ],
+          challenge: 'International hospital procurement officers struggled with a slow PDF catalog and outdated website that failed to communicate manufacturing precision.',
+          solution: 'OBA Web Studio built a crisp, high-trust B2B catalog with instant filtering and a zero-friction bulk inquiry basket, tripling verified distributor RFQs.',
+          stack: ['HTML/CSS/JS', 'Tailwind CSS', 'Instant Filter Engine'],
+          recommendedPlan: 'Full E-Commerce Store'
+        },
+        fashion: {
+          title: 'Luxury Fashion & Lifestyle Boutique',
+          category: 'E-Commerce · Apparel & Luxury',
+          domain: 'veraatelier.obawebstudio.com',
+          metrics: [
+            { label: 'Mobile Checkout', value: '+41%' },
+            { label: 'Bounce Rate Drop', value: '-36%' },
+            { label: 'Mobile Speed', value: '98/100' }
+          ],
+          highlights: [
+            '• Editorial lookbook layout paired with instant color/size swatch selection',
+            '• Express slide-out bag with free-shipping progress bar & promo code support',
+            '• Subtle GPU-accelerated hover transitions without heavy script bloat'
+          ],
+          challenge: 'Their previous template store took over 4.8 seconds to load on 4G mobile networks, causing high drop-offs from paid Instagram ad traffic.',
+          solution: 'We rebuilt the storefront from scratch with lightweight assets, responsive image sizing, and an intuitive quick-add drawer—boosting mobile checkouts by 41%.',
+          stack: ['React', 'Tailwind CSS', 'Conversion UI'],
+          recommendedPlan: 'Full E-Commerce Store'
+        },
+        realestate: {
+          title: 'Modern Corporate & Real Estate Hub',
+          category: 'Business Showcase · Real Estate',
+          domain: 'skylinehub.obawebstudio.com',
+          metrics: [
+            { label: 'Viewing Requests', value: '2.4x' },
+            { label: 'Page Speed', value: '0.8s' },
+            { label: 'SEO Visibility', value: '+110%' }
+          ],
+          highlights: [
+            '• Interactive commercial & residential property showcase with filterable specs',
+            '• Built-in rental yield & ROI calculator driving high-intent investor leads',
+            '• Direct WhatsApp & calendar tour booking tied to specific property listings'
+          ],
+          challenge: 'A corporate real estate group had a static brochure website that looked dated and failed to capture investor inquiries from mobile devices.',
+          solution: 'We crafted a sleek dark-mode corporate showcase with interactive ROI tools and instant tour scheduling, more than doubling qualified viewing leads.',
+          stack: ['HTML/CSS/JS', 'React', 'Tailwind CSS', 'SEO Architecture'],
+          recommendedPlan: 'Growth Business'
+        },
+        pulseflow: {
+          title: 'PulseFlow Operations & Booking Web App',
+          category: 'Web Apps · Client Portal & Scheduling',
+          domain: 'pulseflow.obawebstudio.com',
+          metrics: [
+            { label: 'Support Tickets', value: '-52%' },
+            { label: 'Avg Dispatch', value: '1.4 hrs' },
+            { label: 'Uptime', value: '99.9%' }
+          ],
+          highlights: [
+            '• Live status tracking dashboard for clients to monitor active service orders',
+            '• Self-serve booking calendar with automated confirmation notifications',
+            '• Clean role-based layout built for clarity on both desktop and mobile'
+          ],
+          challenge: 'Manual phone and spreadsheet coordination caused scheduling bottlenecks and frequent "where is my order?" support calls.',
+          solution: 'We engineered a fast, intuitive web app portal giving customers real-time visibility and self-serve scheduling, cutting support load in half.',
+          stack: ['React', 'Tailwind CSS', 'HTML/CSS/JS'],
+          recommendedPlan: 'Custom Redesign / Web App'
+        }
+      };
+
+      const modal = document.getElementById('caseStudyModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalDomain = document.getElementById('modalDomain');
+      const modalMetrics = document.getElementById('modalMetrics');
+      const modalHighlights = document.getElementById('modalHighlights');
+      const modalChallenge = document.getElementById('modalChallenge');
+      const modalSolution = document.getElementById('modalSolution');
+      const modalStack = document.getElementById('modalStack');
+      const modalQuoteBtn = document.getElementById('modalQuoteBtn');
+      let currentModalPlan = 'Growth Business';
+
+      function openCaseStudy(id) {
+        const data = caseStudies[id];
+        if (!data) return;
+
+        modalTitle.textContent = data.title;
+        modalCategory.textContent = data.category;
+        modalDomain.textContent = data.domain;
+        modalChallenge.textContent = data.challenge;
+        modalSolution.textContent = data.solution;
+        currentModalPlan = data.recommendedPlan;
+
+        modalMetrics.innerHTML = data.metrics.map(m => `
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+            <p class="font-display font-extrabold text-xl text-cyan-300">${m.value}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${m.label}</p>
+          </div>
+        `).join('');
+
+        modalHighlights.innerHTML = data.highlights.map(item => `
+          <p class="text-xs sm:text-sm text-slate-300">${item}</p>
+        `).join('');
+
+        modalStack.innerHTML = data.stack.map(tech => `
+          <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-white/[0.05] text-slate-200 border border-white/10">${tech}</span>
+        `).join('');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCaseStudy() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-case-study').forEach(btn => {
+        btn.addEventListener('click', () => openCaseStudy(btn.dataset.projectId));
+      });
+
+      closeModalBtn.addEventListener('click', closeCaseStudy);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudy();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy();
+      });
+
+      modalQuoteBtn.addEventListener('click', () => {
+        closeCaseStudy();
+        selectPackageAndScroll(currentModalPlan);
+      });
+
+      // 5. Pricing Plan Selection -> Pre-select Dropdown & Scroll to Contact Form
+      const packageSelect = document.getElementById('packageSelect');
+      const clientNameInput = document.getElementById('clientName');
+      const contactSection = document.getElementById('contact');
+
+      function selectPackageAndScroll(planName) {
+        if (packageSelect) {
+          packageSelect.value = planName;
+          packageSelect.classList.remove('flash-highlight');
+          void packageSelect.offsetWidth; // restart animation
+          packageSelect.classList.add('flash-highlight');
+        }
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          clientNameInput.focus({ preventScroll: true });
+        }, 550);
+        showToast(`Selected "${planName}" package`);
+      }
+
+      document.querySelectorAll('.choose-plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectPackageAndScroll(btn.dataset.plan);
+        });
+      });
+
+      // 6. Copy Email Helper + Toast Notification
+      const toastEl = document.getElementById('toastNotification');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 3500);
+      }
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      copyEmailBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('hello@obawebstudio.com');
+          copyEmailBtn.textContent = 'Copied!';
+          showToast('Email copied: hello@obawebstudio.com');
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+        } catch {
+          showToast('Email: hello@obawebstudio.com');
+        }
+      });
+
+      // 7. Interactive Project Inquiry Form Submission
+      const inquiryForm = document.getElementById('inquiryForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formSuccessBanner = document.getElementById('formSuccessBanner');
+      const formSuccessText = document.getElementById('formSuccessText');
+
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const pkg = packageSelect.value;
+
+        submitBtn.disabled = true;
+        const originalBtnHTML = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span>Sending...</span>';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+          formSuccessText.textContent = `Thanks, ${name || 'there'}! Your inquiry for "${pkg}" has been logged. Owais, Bilal, or Arif will reply shortly.`;
+          formSuccessBanner.classList.remove('hidden');
+          showToast('Inquiry sent! We will respond shortly.');
+          inquiryForm.reset();
+          packageSelect.value = pkg;
+        }, 550);
+      });
+
+      // 8. Smooth Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
