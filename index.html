@@ -1238,6 +1238,7 @@
                 </div>
                 <div>
                   <label for="packageSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Selected Package</label>
+                  <form id="inquiryForm">
                   <select id="packageSelect" name="package" class="w-full px-4 py-3 rounded-xl bg-[#0B0B12] border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400 transition">
                     <option value="Starter Showcase">Starter Showcase ($20 · 5-day delivery)</option>
                     <option value="Growth Business" selected>Growth Business ($39 · Most Popular)</option>
@@ -1384,6 +1385,22 @@
   </div>
 
   <!-- ================= JAVASCRIPT INTERACTIVITY ================= -->
+
+  <script>
+  document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const myNumber = "923001234567"; // Yahan apna WhatsApp number likho (bina + ke)
+    const pkg = document.getElementById("packageSelect").value;
+    const details = document.getElementById("projectDetails").value;
+
+    const text = `Assalam-o-Alaikum! New Website Inquiry:\n*Package:* ${pkg}\n*Details:* ${details}`;
+    const url = `https://wa.me/${myNumber}?text=${encodeURIComponent(text)}`;
+
+    document.getElementById("formSuccessBanner").classList.remove("hidden");
+    window.open(url, "_blank");
+  });
+</script>
   <script>
     (function () {
       // 1. Mobile Navigation Toggle
